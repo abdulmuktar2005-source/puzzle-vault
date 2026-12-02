@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#f6edda;background:#0d1320;--gold:#ffcf7d;--cyan:#8ae4f1;--muted:#adbdd3;--line:#425472;--panel:#172338}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -10%,#314463,#101624 69%)}
+.shell{width:min(96vw,1080px,calc((100svh - 150px)*1.6));min-width:min(96vw,550px);margin:8px auto}
+header,footer,.actions,.heading-row,#tools-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header,.heading-row,#tools-top{justify-content:space-between}
+header,footer{padding:9px 0}
+.brand{font-size:.82rem;letter-spacing:.18em}.brand span{color:var(--gold);margin-right:5px}
+button{font:750 clamp(.65rem,1.4vw,.88rem) system-ui;color:inherit;background:#23334d;border:1px solid #57708c;border-radius:6px;padding:.57em .9em;cursor:pointer;min-height:31px}
+button:hover:enabled{border-color:var(--gold)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.primary{background:var(--gold);border-color:#ffe2a8;color:#342418;text-transform:uppercase;letter-spacing:.08em;padding:.72em 1.25em}
+#stage{position:relative;isolation:isolate;aspect-ratio:8/5;background:#101a2c;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 52px #080b15aa}
+#game{position:absolute;inset:0}
+#game canvas{display:block;width:100%!important;height:100%!important;margin:0!important}
+#overlay{position:absolute;inset:0;display:grid;align-items:center;background:linear-gradient(90deg,#0a1323f5 5%,#0a1323d4 40%,#0b142331 87%);padding:4% 7%}
+#overlay.modal{justify-items:center;background:#0a1220c7}
+.panel{width:100%;animation:appear .22s ease-out}
+@keyframes appear{from{opacity:.38;transform:translateY(5px)}}
+.eyebrow{color:var(--gold);font-weight:850;letter-spacing:.15em;text-transform:uppercase;font-size:clamp(.53rem,1.4vw,.8rem);margin:0 0 8px}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:.9;letter-spacing:-.045em}
+h1{font-size:clamp(2.65rem,min(9vw,15svh),8rem)}
+h1 em{color:var(--gold);font-style:normal}
+h2{font-size:clamp(1.3rem,4.2vw,3rem)}
+.panel p:not(.eyebrow){font-size:clamp(.65rem,1.6vw,1rem);line-height:1.45;color:#cfdded}
+.title p:not(.eyebrow){max-width:46%}
+.dialog{width:min(100%,470px);background:#18263bea;border:1px solid #6b809d;border-radius:10px;padding:clamp(11px,3.3vw,32px);box-shadow:0 12px 40px #060912}
+#stars{font-size:clamp(1.05rem,3.5vw,2.2rem);letter-spacing:.2em;color:var(--gold)}
+#chambers{display:grid;gap:clamp(4px,1.3vw,12px);margin-top:clamp(7px,2vw,20px)}
+.level-group{display:grid;gap:5px}
+.level-group strong{font-size:clamp(.58rem,1.45vw,.91rem);color:#c8d9ef}
+.level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.level-grid button{display:flex;justify-content:space-between;align-items:center;padding:clamp(2px,1vw,9px);gap:3px;min-width:0}
+.level-grid span{font-size:clamp(.48rem,1.2vw,.8rem);color:var(--gold);white-space:nowrap}
+#hud{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:2%;justify-content:space-between;padding:7px 3%;background:linear-gradient(#0a1325f3,#0a13257f,transparent);pointer-events:none}
+#hud div{min-width:0}
+#hud small{display:block;font-size:clamp(.44rem,1.25vw,.65rem);font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#b6c9e2}
+#hud strong,output{font-size:clamp(.63rem,1.8vw,.96rem);color:#f7edcf}
+output{font-family:ui-monospace,monospace;font-weight:800}
+#tools{padding-top:8px}
+#status{color:#c5d6ec;font-size:clamp(.68rem,1.4vw,.88rem);margin:0;flex:1;min-width:170px}
+#dpad{display:none;justify-content:center;gap:7px;padding-top:7px}
+#dpad button{min-width:44px;min-height:44px;font-size:1.2rem;touch-action:manipulation}
+footer{justify-content:center;gap:5px 14px;color:var(--muted);font-size:.71rem}
+kbd{color:#f2f6ff;font-size:inherit}
+@media(pointer:coarse),(max-width:670px){#dpad{display:flex}}
+@media(max-width:500px){.shell{min-width:96vw}#overlay{padding:3% 5%}.level-grid button{min-height:24px}.heading-row button{min-height:25px}.title p:not(.eyebrow){max-width:60%;margin:8px 0}.dialog p:not(.eyebrow){margin:7px 0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><link rel="icon" type="image/png" href="%BASE_URL%assets/crate_02.png"><title>Puzzle Vault</title></head>
+<body><main class="shell">
+<header><strong class="brand"><span aria-hidden="true">◆</span> PUZZLE VAULT</strong><div class="actions"><button id="levels" disabled>Chambers</button><button id="pause" disabled>Pause</button><button id="mute" aria-pressed="false" disabled>Sound on</button></div></header>
+<section id="stage" aria-label="Puzzle Vault">
+  <div id="game" aria-label="Puzzle board"></div>
+  <div id="hud" hidden>
+    <div><small id="chapter"></small><strong id="chamber"></strong></div>
+    <div><small>Moves</small><output id="moves">0</output></div>
+    <div><small>Targets</small><output id="targets">0 / 0</output></div>
+    <div id="key-status" hidden><small>Amber key</small><output id="key">Missing</output></div>
+  </div>
+  <div id="overlay">
+    <section id="title" class="panel title"><p class="eyebrow">Grid puzzle adventure</p><h1>Puzzle<br><em>Vault</em></h1><p>Push crates onto marked tiles to open fifteen chambers.</p><button class="primary" id="begin" disabled>Loading…</button></section>
+    <section id="selection" class="panel selection" hidden><div class="heading-row"><div><p class="eyebrow">Campaign</p><h2>Choose a chamber</h2></div><button id="back">Back</button></div><div id="chambers"></div></section>
+    <section id="dialog" class="panel dialog" hidden><p id="caption" class="eyebrow"></p><h2 id="heading"></h2><div id="stars" hidden></div><p id="details"></p><div class="actions"><button id="primary" class="primary"></button><button id="secondary" hidden></button></div></section>
+  </div>
+</section>
+<section id="tools" hidden>
+  <div id="tools-top"><p id="status" role="status"></p><div class="actions"><button id="undo">Undo</button><button id="restart">Restart</button><button id="hint">Hint</button></div></div>
+  <div id="dpad" aria-label="Directional controls"><button data-direction="0" aria-label="Up">↑</button><button data-direction="3" aria-label="Left">←</button><button data-direction="2" aria-label="Down">↓</button><button data-direction="1" aria-label="Right">→</button></div>
+</section>
+<footer id="controls" hidden><span><kbd>WASD</kbd> / <kbd>↑ ↓ ← →</kbd> Move</span><span>Click an adjacent tile</span><span><kbd>Z</kbd> / <kbd>U</kbd> Undo</span><span><kbd>R</kbd> Restart</span><span><kbd>Esc</kbd> Pause</span><span><kbd>M</kbd> Mute</span></footer>
+</main><script type="module" src="/src/main.js"></script></body></html>
